@@ -317,4 +317,6 @@ def too_large(_exc):
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=8765, debug=False)
+    # 0.0.0.0 so Cursor's port forward can reach the app. Binding only
+    # 127.0.0.1 accepts curl inside the VM and refuses the forwarded browser.
+    app.run(host="0.0.0.0", port=8765, debug=False)
