@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Depth Register</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%239a3412'/%3E%3Cpath d='M2 4h12M2 8h12M2 12h12' stroke='%23f6f1e7' stroke-width='1.2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">GeoGraphix depth registration</p>
+      <h1>Depth Register</h1>
+    </div>
+    <p class="lede">Reads the depth numbers on a scanned well log and writes a <code>.dra</code> file in the same layout Neuralog exports for GeoGraphix.</p>
+  </header>
+
+  <main>
+    <section class="stage" id="stage">
+      <div class="drop" id="drop">
+        <p class="drop-title">Drop a log TIFF here</p>
+        <p>Or choose a file. A long scan is fine. The depth track is usually the column of numbers on the left.</p>
+        <div class="drop-actions">
+          <label class="button">
+            Choose TIFF
+            <input id="file" type="file" accept=".tif,.tiff,image/tiff" multiple hidden>
+          </label>
+          <button type="button" class="button button-quiet" id="sample">Try the sample laterolog</button>
+        </div>
+      </div>
+      <div class="viewer hidden" id="viewer">
+        <div class="viewer-bar">
+          <label>
+            Log
+            <select id="file-select"></select>
+          </label>
+          <label>
+            Page
+            <select id="page-select"></select>
+          </label>
+          <label>
+            Rotation
+            <select id="rotation">
+              <option value="0">0°</option>
+              <option value="90">90°</option>
+              <option value="180">180°</option>
+              <option value="270">270°</option>
+            </select>
+          </label>
+          <span id="progress" class="progress"></span>
+        </div>
+        <div class="scroller" id="scroller">
+          <div class="sheet" id="sheet">
+            <img id="log" alt="Scanned well log">
+            <canvas id="overlay"></canvas>
+          </div>
+        </div>
+        <p class="hint">Click a depth line on the log, type the depth, and press Enter. Drag is not required. Marks already read are drawn across the image.</p>
+      </div>
+    </section>
+
+    <aside class="panel" id="panel">
+      <p id="status" class="status">No log loaded.</p>
+      <div id="warnings" class="warnings"></div>
+
+      <form id="meta" class="meta">
+        <label>UWI / API<input id="uwi" autocomplete="off"></label>
+        <label>Well name<input id="well" autocomplete="off"></label>
+        <label>Log type<input id="log-type" autocomplete="off"></label>
+        <div class="pair">
+          <label>Scale, in / 100 ft
+            <input id="scale" type="number" min="1" max="40" step="1" value="2">
+          </label>
+          <label>Units
+            <select id="units">
+              <option value="F">Feet</option>
+              <option value="M">Meters</option>
+            </select>
+          </label>
+        </div>
+      </form>
+
+      <div class="add hidden" id="add">
+        <p id="add-label">Depth at the clicked line</p>
+        <input id="add-depth" type="number" step="0.01" inputmode="decimal">
+        <button type="button" class="button" id="add-commit">Add mark</button>
+        <button type="button" class="button button-quiet" id="add-cancel">Cancel</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Depth</th>
+              <th>Y</th>
+              <th></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="points"></tbody>
+        </table>
+      </div>
+
+      <div class="downloads">
+        <button type="button" class="button" id="download" disabled>Download .dra</button>
+        <button type="button" class="button button-quiet" id="download-all" disabled>Download all</button>
+      </div>
+      <p class="footnote">A batch of files can also be registered from a terminal with <code>python3 -m depthreg *.tif</code>.</p>
+    </aside>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

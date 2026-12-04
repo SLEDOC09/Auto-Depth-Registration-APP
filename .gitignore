@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+agent-tools/
+*.tif
+*.tiff
+*.dra
+!tests/**
+
+__pycache__/
